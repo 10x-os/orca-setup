@@ -142,7 +142,7 @@ Bot soát chạy hãng **khác** bot làm: cùng hãng thì hay bỏ sót đúng
 Mỗi mẫu có `README.md` (bot nào, vai gì, cấm gì, lịch) và một tệp `SOUL-<bot>.md` cho từng bot. Chỗ `[BẠN CHỐT]` là **số hay tên bạn phải tự quyết** (điểm đạt, người duyệt, giờ đăng…). Đừng để máy hay người khác điền hộ.
 
 Tạo bot: Orca app → chọn host VPS → thanh bên **Bots → + → New bot → Start from scratch**, đặt tên, chọn máy = VPS, chọn Agent (Claude hay Codex đúng bảng), bấm **Create**. Orca **không có lệnh đổi tên bot**: đặt nhầm tên thì tạo bot mới.
-Gắn vai: mở chat với bot, dán nội dung tệp `SOUL-<bot>.md` (đã điền `[BẠN CHỐT]`), thêm câu: «Hãy lưu đoạn trên thành tệp SOUL.md trong thư mục làm việc của bạn và luôn làm theo.»
+Gắn vai: chọn bot → tab **Files** → mở `SOUL.md`, dán nội dung tệp `SOUL-<bot>.md` (đã điền `[BẠN CHỐT]`) vào, lưu; bot đọc ở lượt kế. Không thấy tab Files thì dán vào chat với bot kèm câu: «Hãy lưu đoạn trên thành tệp SOUL.md trong thư mục làm việc của bạn và luôn làm theo.»
 Với Claude trên VPS: **Settings → Agents → host → Claude → Permissions «Approve for me»**.
 
 **Kiểm:** tab **Files** của bot có `SOUL.md` đúng nội dung.
@@ -161,7 +161,7 @@ Với Claude trên VPS: **Settings → Agents → host → Claude → Permission
 
 ## 7 · CoS cá nhân (bản trắng, tuỳ chọn nhưng nên có)
 CoS là «chánh văn phòng» của bạn: nhận việc, nhớ giúp, nhắc đúng lúc, báo cáo 4 dòng **vào · ra · dở · cần gật**. Bản trắng ở `skills/orca-setup/cos-ca-nhan/`: `AGENTS.md` (≤ 40 dòng) + hai skill `tiep`, `nhan-viec` + mẫu bản tin sáng 07:45.
-Cách cắm vào thư mục làm việc của bot CoS trên VPS: xem `skills/orca-setup/cos-ca-nhan/README.md`. Bản tin sáng: dán đoạn trong `ban-tin-sang.md` vào chat với bot (automation tạo qua chat).
+Cách cắm vào thư mục làm việc của bot CoS trên VPS: xem `skills/orca-setup/cos-ca-nhan/README.md`. Bản tin sáng: tạo lịch bằng lệnh `orca automations create` trong `ban-tin-sang.md` hoặc panel **Automations** của bot; dán vào chat chỉ là cách phụ.
 
 **Kiểm:** nhắn bot «tiếp» → bot trả đúng 4 dòng.
 

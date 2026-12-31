@@ -4,7 +4,7 @@ Có ba cách đặt bản tin. **Cách chính** là lệnh hoặc panel Automati
 
 **Cách 1 — lệnh (chính).** Mở **New terminal** của host VPS trong Orca app (hoặc ssh vào VPS, người dùng `orca`) và dán, đổi `<tên bot>` thành tên bot CoS của bạn:
 ```
-orca automations create --bot "<tên bot>" --trigger "45 7 * * *" --prompt "Gửi tôi bản tin sáng vào Telegram, đúng khuôn: 1) Hôm nay: việc có hạn hôm nay (từ lich-viec.md). 2) Quá hạn: việc quá hạn nếu có. 3) Chờ tôi gật: các thẻ chờ tôi quyết, kèm câu trả lời gợi ý. 4) Một ý tưởng nên làm tuần này (từ so-y-tuong.md) kèm một câu lý do. Dưới 20 dòng. Trước khi viết hãy mở tệp để đo lại. Mục nào không có thì ghi không. Không gửi gì ra ngoài ngoài tin này cho tôi."
+orca automations create --name "Bản tin sáng" --bot "<tên bot>" --trigger "45 7 * * *" --results-to owner --prompt "Gửi tôi bản tin sáng vào Telegram, đúng khuôn: 1) Hôm nay: việc có hạn hôm nay (từ lich-viec.md). 2) Quá hạn: việc quá hạn nếu có. 3) Chờ tôi gật: các thẻ chờ tôi quyết, kèm câu trả lời gợi ý. 4) Một ý tưởng nên làm tuần này (từ so-y-tuong.md) kèm một câu lý do. Dưới 20 dòng. Trước khi viết hãy mở tệp để đo lại. Mục nào không có thì ghi không. Không gửi gì ra ngoài ngoài tin này cho tôi."
 ```
 `"45 7 * * *"` nghĩa là 07:45 mỗi ngày. Chạy lệnh từ **máy tính** đã ghép với VPS thì thêm `--environment <tên server>` (tên bạn đặt ở bước ghép). Xem danh sách: `orca automations list`. Tạm tắt: `orca automations edit <id> --disabled`.
 
