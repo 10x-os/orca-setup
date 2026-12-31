@@ -11,6 +11,8 @@ Dành cho: chủ cửa hàng, studio, đội marketing 2–6 người cần đă
 | **Cộng đồng / CSKH** | Claude | chỉ **soạn** câu trả lời cho khách; **người** bấm gửi | `SOUL-cong-dong-cskh.md` |
 | **Soát** | Codex (khác hãng) | soát bài đăng và câu trả lời trước khi ra ngoài | `SOUL-soat.md` |
 
+**Cách gắn vai:** tạo bot trong Orca app, rồi mở bot → tab **Files** → **SOUL.md** → dán nội dung tệp `SOUL-<bot>.md` ở thư mục này (đã điền `[BẠN CHỐT]`) → lưu. Bot đọc ở lượt trả lời kế tiếp.
+
 ## Luật cốt lõi: «một cửa ra ngoài»
 - Chỉ **Đăng bài** được cấp công cụ ra ngoài (ví dụ đăng lên trang). Ba bot còn lại **không** có công cụ này.
 - Đăng bài chỉ đăng khi có **dấu gật** của người trong danh sách duyệt và có chữ **ĐẠT** của Soát.

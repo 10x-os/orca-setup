@@ -32,7 +32,7 @@ Ghi câu trả lời vào `ho-so-setup.md` (không ghi bí mật). Chọn **4 kh
 | 2 | Dán **một dòng** vào Browser terminal: `curl -fsSL https://go.10xos.net/cai-orca \| bash` (hoặc link raw GitHub `https://raw.githubusercontent.com/10x-os/orca-setup/main/cai-orca.sh`). Script tự kiểm máy, cài, in link Tailscale, in mã ghép | `cai-orca.sh`, `loi-hay-gap.md` |
 | 3 | Tailscale đủ 3 thiết bị, cùng tài khoản | `tailscale.md` |
 | 4 | Ghép Orca app máy tính, rồi điện thoại | `may-tinh.md`, `dien-thoai.md` |
-| 5 | Chọn mẫu bot theo câu 1; tạo bot; dán SOUL; điền `[BẠN CHỐT]` | `mau-bot/<mẫu>/README.md` + SOUL |
+| 5 | Chọn mẫu bot theo câu 1; tạo bot; mở bot → **Files → SOUL.md**, dán mẫu, lưu; điền `[BẠN CHỐT]` | `mau-bot/<mẫu>/README.md` + SOUL |
 | 6 | BotFather, nhóm Topics, connector, Who can ask | `telegram.md` |
 | 7 | CoS cá nhân (bản trắng) cắm vào thư mục bot CoS; đặt bản tin sáng | `cos-ca-nhan/README.md` |
 | 8 | Đăng nhập AI (token Claude bằng `--dat-token-claude`; Codex `orca-ide account add --agent codex`), khoá API, tắt mật khẩu ssh | `khoa-va-an-toan.md` |

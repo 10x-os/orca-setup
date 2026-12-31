@@ -10,6 +10,8 @@ Dành cho: một người tự làm nội dung (bài viết, kịch bản, video
 | **Soạn nội dung** | Claude | viết bài, kịch bản, biến một nội dung thành nhiều bản (repurpose) | `SOUL-soan-noi-dung.md` |
 | **Soát** | Codex (khác hãng) | đọc lại bản nháp, bắt lỗi, chấm theo khuôn của bạn | `SOUL-soat.md` |
 
+**Cách gắn vai:** tạo bot trong Orca app, rồi mở bot → tab **Files** → **SOUL.md** → dán nội dung tệp `SOUL-<bot>.md` ở thư mục này (đã điền `[BẠN CHỐT]`) → lưu. Bot đọc ở lượt trả lời kế tiếp.
+
 ## Cấm chung
 - Không bot nào **đăng** thay bạn. Bạn tự bấm đăng.
 - Chỉ **CoS cá nhân** ghi sổ ý tưởng và lịch đăng. Hai bot kia chỉ đọc.

@@ -40,10 +40,11 @@ Trong Orca app (đang ở host VPS), chọn bot → **Connectors → Add → Tel
 - Bot không thấy tin trong nhóm → kiểm hai thứ: Group Privacy đã tắt, bot đã là admin; xong **gỡ bot ra khỏi nhóm rồi thêm lại**.
 
 ## SOUL — gắn vai cho từng bot
-Trang chủ Orca (/docs/bots, 31/12) không nhắc tệp `SOUL.md`. Cách làm chắc ăn:
-1. Tạo bot: Orca app → sidebar **Bots → + → New bot → Start from scratch**, đặt tên, chọn máy = VPS, chọn Agent (Claude hay Codex đúng theo mẫu), bấm **Create**.
-2. Mở chat với bot, dán nguyên nội dung tệp `SOUL-<bot>.md` của mẫu đã chọn, thêm câu: «Hãy lưu đoạn trên thành tệp SOUL.md trong thư mục làm việc của bạn và luôn làm theo. Trả lời xong thì cho tôi xem tệp.»
-3. Kiểm: tab **Files** của bot có `SOUL.md` đúng nội dung.
+Mỗi bot có một thư mục riêng trên VPS (dạng `/home/orca/.orca/bots/<tên-bot>-<mã>/`) chứa `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `SOUL.md`, `bot.json`. `SOUL.md` là tệp vai của bot; bot đọc lại ở **lượt trả lời kế tiếp**. (Trang chủ Orca không nhắc tệp này, nhưng đo thật trên Orca 1.4.327 ngày 31/12 là có.)
+1. Tạo bot: Orca app → thanh bên **Bots → + → New bot → Start from scratch**, đặt tên, chọn máy = VPS, chọn Agent (Claude hay Codex đúng theo mẫu), bấm **Create**.
+2. **Cách chính:** chọn bot → tab **Files** → mở **SOUL.md** → xoá nội dung cũ, dán nguyên nội dung tệp `SOUL-<bot>.md` của mẫu đã chọn (đã điền `[BẠN CHỐT]`) → lưu.
+3. **Cách phụ** (khi không thấy tab Files): mở chat với bot, dán nội dung SOUL, thêm câu: «Hãy lưu đoạn trên thành tệp SOUL.md trong thư mục của bạn và luôn làm theo. Lưu xong cho tôi xem tệp.»
+4. Kiểm: mở lại tab **Files** → `SOUL.md` đúng nội dung mẫu.
 Chỗ có `[BẠN CHỐT]` phải điền số thật trước khi dán. Nhờ Claude (skill) hỏi từng số, **không tự điền thay**.
 Orca **không có lệnh đổi tên bot**: đặt nhầm tên thì tạo bot mới.
 

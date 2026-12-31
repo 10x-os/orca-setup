@@ -12,6 +12,8 @@ Dành cho: đội 2–5 người vận hành một hay nhiều kênh YouTube kh�
 
 Vì sao QC dùng hãng khác: cùng một hãng thì hay bỏ sót đúng lỗi mà bản thân nó hay mắc.
 
+**Cách gắn vai:** tạo bot trong Orca app, rồi mở bot → tab **Files** → **SOUL.md** → dán nội dung tệp `SOUL-<bot>.md` ở thư mục này (đã điền `[BẠN CHỐT]`) → lưu. Bot đọc ở lượt trả lời kế tiếp.
+
 ## Cấm (mỗi bot chép khối «Never» trong SOUL của mình)
 - Không bot nào **đăng công khai**, **mở/đóng kênh**, **tiêu tiền**, **đổi luật/ngưỡng**. Bốn việc này chỉ người gật.
 - Chỉ **Điều phối kênh** được ghi `danh-muc-kenh.csv` và `TRANG-THAI.md`. Hai bot kia chỉ đọc.

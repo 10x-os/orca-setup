@@ -24,6 +24,7 @@ Cột «Đo» : **Docker** = chạy thật trong Ubuntu 24.04 ngày 31/12 · **V
 | Thêm tài khoản Codex | `orca-ide account add --agent codex` | VPS |
 | Xem tài khoản AI | `orca-ide account list` | Docker |
 | Danh sách bot | `orca-ide bot list --json` | Docker |
+| Lập lịch cho bot | `orca automations create --bot "<tên bot>" --trigger "<cron>" --prompt "…"` · `orca automations list` · `orca automations edit <id> --disabled` (thêm `--environment <tên server>` khi chạy từ máy tính đã ghép) | VPS (10X OS đo 30/12) |
 | Claude chạy trên VPS | token từ `claude setup-token` (chạy trên MÁY TÍNH), đặt qua tệp `~/.config/systemd/user/orca-serve.service.d/claude-token.conf` với `[Service]` + `Environment=CLAUDE_CODE_OAUTH_TOKEN=…`, rồi `systemctl --user daemon-reload && systemctl --user restart orca-serve` | VPS (script `--dat-token-claude` làm sẵn, Docker thử bằng token giả) |
 
 ## Những điều đã kiểm
@@ -42,8 +43,8 @@ Cột «Đo» : **Docker** = chạy thật trong Ubuntu 24.04 ngày 31/12 · **V
 | `orca-ide pair --rotate --address` | trang chủ chỉ ghi `orca-ide pair --address` (dùng `orca`) | thêm `--rotate` để mã luôn mới |
 | `orca bot create` tạo bot | `orca-ide bot create` chỉ **đề xuất** một thẻ trong chat để chủ bấm chấp nhận | tạo bằng nút trong app |
 | Tạo bot: Bots → New bot | «sidebar → Bots → **+** → New bot → Start from scratch» (hoặc Browse templates) | theo trang chủ |
-| Có tệp `SOUL.md` ở tab Files | trang /docs/bots **không nhắc** SOUL.md | dán SOUL vào chat đầu và nhờ bot lưu (xem `telegram.md` §SOUL) |
+| Có tệp `SOUL.md` ở tab Files | **đúng, có thật**: trang chủ /docs/bots không nhắc nhưng đo thật trên Orca 1.4.327 (31/12): thư mục bot `~/.orca/bots/<tên>-<mã>/` có `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `SOUL.md`, `bot.json`; bot đọc SOUL ở lượt kế | bản nháp đúng; mở bot → Files → SOUL.md, dán mẫu, lưu (xem `telegram.md` §SOUL) |
 | Bot chọn topic để nghe | không có ô chọn topic | @nhắc bot |
-| Automations là một tab | trang /docs/bots: tạo **qua chat với bot**, hiện trong panel của bot | nhắn bot (xem `cos-ca-nhan/ban-tin-sang.md`) |
+| Automations là một tab | **đúng, có cả lệnh**: app → chọn bot → **Automations**; hoặc lệnh `orca automations create --bot "<tên bot>" --trigger "<cron>" --prompt "…"` (thêm `--environment <tên server>` khi chạy từ máy tính đã ghép), `orca automations list`, `orca automations edit <id> --disabled`. Trang /docs/bots còn nói tạo được qua chat với bot | cách chính: lệnh hoặc panel Automations; cách phụ: nhắn bot (xem `cos-ca-nhan/ban-tin-sang.md`) |
 | Orca Mobile cần Android 7+ | trang /docs/mobile không nêu rõ mức Android tối thiểu | không hứa mức nào |
 | Debian 10+ | trang /docs/remote-servers ghi Debian 10+; script này đòi Debian 11+ | Debian 11+ (an toàn hơn) |
