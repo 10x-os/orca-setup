@@ -3,7 +3,7 @@
 **Cây đo:** worktree `orca-setup-skill-3112`, nhánh `lam/orca-setup-skill-3112`, tệp `cai-orca.sh` ở commit cuối của nhánh (xem `git log -- cai-orca.sh`).
 **Máy thử:** Docker `ubuntu:24.04` (amd64, Ubuntu 24.04.5), RAM 3.985 MB, đĩa trống ~25 GB, **không có systemd**. Chỉ thêm `curl` và `ca-certificates` trước khi chạy (VPS Hostinger có sẵn).
 **Lệnh:** mỗi lần chạy là `docker exec -i -e CAI_ORCA_KHONG_SYSTEMD=1 <container> bash < cai-orca.sh` (giống `curl … | bash`: tệp đi vào stdin của bash).
-**Lint:** `bash -n cai-orca.sh` qua · `shellcheck` (bản stable trong Docker) không lỗi mức error/warning, còn 1 ghi chú mức note SC2015 ở dòng bảng trạng thái (chủ ý).
+**Lint:** `bash -n cai-orca.sh` qua · `shellcheck` (bản stable trong Docker) không lỗi mức error/warning, không còn ghi chú nào (rc=0, đo ở commit cuối).
 
 ## Chỗ bỏ qua / chưa thử — đọc trước
 | Chưa thử | Vì | Cần thử ở đâu |
@@ -201,3 +201,23 @@ rc=1
 2. Chờ Orca sẵn sàng đọc nhầm khoá JSON (`runtimeReachable` thay vì `"reachable": true`) → sửa theo đầu ra thật của `orca-ide status --json`.
 3. Menu ghi sai «Remote hosts»; đầu ra lệnh `pair` ghi «Remote Orca Servers → Add Server» → sửa theo lệnh.
 4. `shellcheck` SC2337 (grep -q trong pipe) ở 2 chỗ → đổi sang `case` và `[[ =~ ]]`.
+
+## Chạy lại sau lần sửa cuối của script (shellcheck không còn note nào)
+```
+##### chạy lại toàn bộ sau lần sửa cuối (shellcheck sạch)
+lần 1: rc=0 (175 giây), số ✔=12, số ✘=0
+lần 2: rc=0 (12 giây), số ✔=12, số ✘=0
+
+  THỨ                            │ TRẠNG THÁI
+  ────────────────────────────── │ ──────────────────────────────
+  Dịch vụ Orca (orca-serve)      │ ✘ không rõ
+  Tailscale                      │ ✘ chưa nối
+  Tài khoản AI                   │ chưa đọc được (Orca chưa chạy)
+  Token Claude                   │ — chưa đặt
+  Số bot                         │ chưa đọc được (Orca chưa chạy, hoặc cần «orca-ide auth login»)
+  Linger (sống sau reboot)       │ ✘ chưa bật
+
+--kiem rc=0
+token giả: quyền 600, dòng chứa token trong nhật ký: 0
+```
+Lần cuối sửa: bỏ 2 ghi chú shellcheck (SC2126, SC2015), không đổi hành vi; bảng ở trên đo trên bản này.

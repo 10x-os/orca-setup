@@ -363,25 +363,25 @@ bang_trang_thai() {
   kq=$(chay_orca orca-ide account list 2>/dev/null || true)
   case "$kq" in
     ""|*"runtime_unavailable"*|*"isn't running"*) so_tk="chưa đọc được (Orca chưa chạy)" ;;
-    *) so_tk=$(printf '%s\n' "$kq" | grep -vE '^No managed|^$|^ *system ' | wc -l | tr -d ' ' || true)
+    *) so_tk=$(printf '%s\n' "$kq" | grep -vcE '^No managed|^$|^ *system ' || true)
        so_tk="${so_tk} tài khoản đã thêm (Claude dùng token: xem dòng dưới)" ;;
   esac
   kq=$(chay_orca orca-ide bot list --json 2>/dev/null || true)
   case "$kq" in
     ""|*'"ok": false'*|*'"ok":false'*) so_bot="chưa đọc được (Orca chưa chạy, hoặc cần «orca-ide auth login»)" ;;
-    *) so_bot=$(printf '%s' "$kq" | grep -o '"name"' | wc -l | tr -d ' ' || true) ;;
+    *) so_bot=$(printf '%s' "$kq" | grep -c '"name"' || true) ;;
   esac
 
   dong() { local ten="$1"; while [ "${#ten}" -lt 30 ]; do ten="$ten "; done; printf '  %s │ %s\n' "$ten" "$2"; }
   printf '\n'
   dong "THỨ" "TRẠNG THÁI"
   dong "──────────────────────────────" "──────────────────────────────"
-  dong "Dịch vụ Orca (orca-serve)" "$( [ "$dv" = active ] && echo "✔ đang chạy" || echo "✘ $dv" )"
-  dong "Tailscale" "$( [ -n "$ts" ] && echo "✔ nối, IP $ts" || echo "✘ chưa nối" )"
+  dong "Dịch vụ Orca (orca-serve)" "$(if [ "$dv" = active ]; then echo "✔ đang chạy"; else echo "✘ $dv"; fi)"
+  dong "Tailscale" "$(if [ -n "$ts" ]; then echo "✔ nối, IP $ts"; else echo "✘ chưa nối"; fi)"
   dong "Tài khoản AI" "$so_tk"
-  dong "Token Claude" "$( [ -s "$HOME_ORCA/.config/systemd/user/orca-serve.service.d/claude-token.conf" ] && echo "✔ đã đặt (không in ra)" || echo "— chưa đặt" )"
+  dong "Token Claude" "$(if [ -s "$HOME_ORCA/.config/systemd/user/orca-serve.service.d/claude-token.conf" ]; then echo "✔ đã đặt (không in ra)"; else echo "— chưa đặt"; fi)"
   dong "Số bot" "$so_bot"
-  dong "Linger (sống sau reboot)" "$( [ -e "/var/lib/systemd/linger/${USER_ORCA}" ] && echo "✔ bật" || echo "✘ chưa bật" )"
+  dong "Linger (sống sau reboot)" "$(if [ -e "/var/lib/systemd/linger/${USER_ORCA}" ]; then echo "✔ bật"; else echo "✘ chưa bật"; fi)"
   printf '\n'
 }
 
@@ -404,7 +404,7 @@ dat_token_claude() {
   if [ "$KHONG_SYSTEMD" = "1" ]; then
     canh "Chế độ thử: không khởi động lại dịch vụ."
   else
-    chay_orca systemctl --user daemon-reload && chay_orca systemctl --user restart orca-serve \
+    { chay_orca systemctl --user daemon-reload && chay_orca systemctl --user restart orca-serve; } \
       || loi "Đã lưu token nhưng không khởi động lại được dịch vụ." "Chạy: su - ${USER_ORCA} rồi: systemctl --user restart orca-serve"
     ok "Đã khởi động lại Orca để nhận token"
   fi
