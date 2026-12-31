@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d" font-family="'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <title id="t">Sơ đồ Orca: VPS, máy tính, điện thoại, Telegram</title>
+  <desc id="d">Bốn ô: VPS chạy bot, máy tính, điện thoại và Telegram. Tailscale nối VPS với máy tính và điện thoại. Chỉ VPS chạy việc.</desc>
+  <defs>
+    <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6f4f"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a6b7a"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#f7f5ef"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">Orca của bạn: 4 ô, một nơi chạy việc</text>
+
+  <!-- Tailscale: nền mạng riêng -->
+  <rect x="30" y="60" width="900" height="400" rx="22" fill="#eaf4ee" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="50" y="86" font-size="15" font-weight="700" fill="#2f6f4f">Tailscale — mạng riêng nối 3 thiết bị, cùng một tài khoản</text>
+
+  <!-- VPS -->
+  <rect x="330" y="110" width="300" height="330" rx="16" fill="#ffffff" stroke="#1f2a24" stroke-width="3"/>
+  <text x="480" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2a24">① VPS (máy chủ, chạy 24/7)</text>
+  <text x="480" y="164" text-anchor="middle" font-size="13" fill="#44514a">Mua ở Hostinger · Ubuntu 24.04 · Orca server</text>
+  <rect x="352" y="182" width="256" height="238" rx="12" fill="#f1efe6" stroke="#8a8f7c"/>
+  <text x="480" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a24">Các bot nằm TRONG VPS</text>
+  <rect x="368" y="220" width="224" height="40" rx="8" fill="#ffffff" stroke="#2f6f4f"/>
+  <text x="480" y="245" text-anchor="middle" font-size="14" fill="#1f2a24">Bot điều phối (Claude)</text>
+  <rect x="368" y="270" width="224" height="40" rx="8" fill="#ffffff" stroke="#2f6f4f"/>
+  <text x="480" y="295" text-anchor="middle" font-size="14" fill="#1f2a24">Bot làm việc (Claude)</text>
+  <rect x="368" y="320" width="224" height="40" rx="8" fill="#ffffff" stroke="#2f6f4f"/>
+  <text x="480" y="345" text-anchor="middle" font-size="14" fill="#1f2a24">Bot soát (Codex, khác hãng)</text>
+  <text x="480" y="386" text-anchor="middle" font-size="12" fill="#44514a">Khoá, tệp, lịch 21:00 / 07:45…</text>
+  <text x="480" y="404" text-anchor="middle" font-size="12" fill="#44514a">đều nằm ở đây</text>
+
+  <!-- Máy tính -->
+  <rect x="50" y="170" width="215" height="170" rx="14" fill="#ffffff" stroke="#1f2a24" stroke-width="2.5"/>
+  <text x="157" y="204" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a24">② Máy tính</text>
+  <text x="157" y="228" text-anchor="middle" font-size="13" fill="#44514a">Mac / Windows / Linux</text>
+  <text x="157" y="262" text-anchor="middle" font-size="13" fill="#1f2a24">Orca app = màn hình điều khiển</text>
+  <text x="157" y="282" text-anchor="middle" font-size="13" fill="#1f2a24">tạo bot, sửa SOUL, mở terminal</text>
+  <text x="157" y="316" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">chỉ là cửa sổ nhìn vào</text>
+
+  <!-- Điện thoại -->
+  <rect x="695" y="170" width="215" height="170" rx="14" fill="#ffffff" stroke="#1f2a24" stroke-width="2.5"/>
+  <text x="802" y="204" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a24">③ Điện thoại</text>
+  <text x="802" y="228" text-anchor="middle" font-size="13" fill="#44514a">iPhone / Android</text>
+  <text x="802" y="262" text-anchor="middle" font-size="13" fill="#1f2a24">Orca Mobile: chat bot, duyệt,</text>
+  <text x="802" y="282" text-anchor="middle" font-size="13" fill="#1f2a24">đọc báo cáo, mở terminal</text>
+  <text x="802" y="316" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">chỉ là cửa sổ nhìn vào</text>
+
+  <!-- Đường Tailscale -->
+  <line x1="266" y1="255" x2="329" y2="255" stroke="#2f6f4f" stroke-width="5" marker-start="url(#mt)" marker-end="url(#mt)"/>
+  <line x1="631" y1="255" x2="694" y2="255" stroke="#2f6f4f" stroke-width="5" marker-start="url(#mt)" marker-end="url(#mt)"/>
+  <text x="297" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f4f">Tailscale</text>
+  <text x="663" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f4f">Tailscale</text>
+
+  <!-- Telegram -->
+  <rect x="330" y="500" width="300" height="80" rx="14" fill="#ffffff" stroke="#1f2a24" stroke-width="2.5"/>
+  <text x="480" y="532" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a24">④ Telegram</text>
+  <text x="480" y="556" text-anchor="middle" font-size="13" fill="#44514a">nhóm bật Topics: Báo cáo · Duyệt · Hỏi bot · Nhật ký bot</text>
+  <line x1="480" y1="441" x2="480" y2="499" stroke="#5a6b7a" stroke-width="3.5" marker-start="url(#mg)" marker-end="url(#mg)"/>
+  <text x="494" y="476" font-size="12" fill="#5a6b7a">bot ↔ Telegram (qua Internet)</text>
+  <text x="494" y="492" font-size="12" fill="#5a6b7a">mỗi bot một token riêng</text>
+
+  <!-- Mũi tên: chỉ VPS chạy việc -->
+  <path d="M150 140 C 190 110, 270 118, 326 150" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#mr)"/>
+  <rect x="40" y="108" width="190" height="34" rx="17" fill="#c2410c"/>
+  <text x="135" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Chỉ VPS chạy việc</text>
+  <text x="50" y="500" font-size="13" fill="#1f2a24">Tắt máy tính, tắt điện thoại: bot vẫn chạy.</text>
+  <text x="50" y="520" font-size="13" fill="#1f2a24">Mã ghép, token, khoá: chỉ dán vào terminal,</text>
+  <text x="50" y="538" font-size="13" fill="#1f2a24">không dán vào nhóm chat.</text>
+</svg>
