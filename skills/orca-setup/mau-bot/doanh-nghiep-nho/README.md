@@ -28,7 +28,7 @@ Dành cho: chủ cửa hàng, studio, đội marketing 2–6 người cần đă
 Quá **24 giờ** không ai bấm → nhắc người thứ hai; thêm **24 giờ** → đóng thẻ «không duyệt».
 
 ## Telegram: một nhóm, bật Topics
-| Topic | Ai viết | Bot nào nghe |
+| Topic | Ai viết | Bot được @nhắc ở đó |
 |---|---|---|
 | Báo cáo | CoS điều phối | — |
 | Duyệt | CoS đưa «Cần người gật» (bài chờ đăng, câu trả lời chờ gửi) | CoS |
@@ -36,6 +36,11 @@ Quá **24 giờ** không ai bấm → nhắc người thứ hai; thêm **24 gi�
 | Nhật ký bot | Đăng bài, CSKH, Soát | Đăng bài, CSKH, Soát |
 
 Mỗi bot Orca nối một bot Telegram riêng (4 token). Chỉ thêm vào «Who can ask» những người bạn tin như tin chính mình ngồi cạnh bàn phím.
+
+## Quy ước Telegram (đo từ giao diện Orca, 31/12)
+- Orca **không có ô chọn topic** cho bot. Bot trả lời khi được **@nhắc** trong nhóm/topic, hoặc khi bạn **trả lời đúng tin của nó**. Quy ước của đội: chỉ @nhắc bot ở topic đúng việc.
+- Muốn bot thấy tin trong nhóm: tắt Group Privacy ở BotFather (`/setprivacy`) **hoặc** cho bot làm admin nhóm.
+- Telegram **không cho bot đọc tin của bot khác**. Vì vậy các bot trao việc cho nhau qua **tệp trong thư mục chung** (mỗi việc một tệp «thẻ») và qua Orca; topic «Nhật ký bot» là chỗ **người** xem, không phải đường truyền giữa bot.
 
 ## Lịch
 - **08:00 các ngày làm việc** — CoS đưa lịch đăng hôm nay `[BẠN CHỐT: giờ]`.

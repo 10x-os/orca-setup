@@ -28,7 +28,7 @@ Vì sao QC dùng hãng khác: cùng một hãng thì hay bỏ sót đúng lỗi 
 Quá **24 giờ** chưa ai bấm ⇒ Điều phối chuyển sang người thứ hai; thêm **24 giờ** ⇒ đóng thẻ «không duyệt» và ghi vào Nhật ký bot.
 
 ## Telegram: một nhóm, bật Topics, 4 topic
-| Topic | Ai viết | Bot nào nghe |
+| Topic | Ai viết | Bot được @nhắc ở đó |
 |---|---|---|
 | Báo cáo | Điều phối (cuối ngày, đầu tuần) | — (người đọc) |
 | Duyệt | Điều phối đưa «Cần người gật» | Điều phối |
@@ -36,6 +36,11 @@ Quá **24 giờ** chưa ai bấm ⇒ Điều phối chuyển sang người thứ
 | Nhật ký bot | Sản xuất, QC ghi thẻ | Sản xuất, QC |
 
 Mỗi bot Orca nối **một bot Telegram riêng** (3 token từ BotFather). «Who can ask» của Điều phối: người trong đội.
+
+## Quy ước Telegram (đo từ giao diện Orca, 31/12)
+- Orca **không có ô chọn topic** cho bot. Bot trả lời khi được **@nhắc** trong nhóm/topic, hoặc khi bạn **trả lời đúng tin của nó**. Quy ước của đội: chỉ @nhắc bot ở topic đúng việc.
+- Muốn bot thấy tin trong nhóm: tắt Group Privacy ở BotFather (`/setprivacy`) **hoặc** cho bot làm admin nhóm.
+- Telegram **không cho bot đọc tin của bot khác**. Vì vậy các bot trao việc cho nhau qua **tệp trong thư mục chung** (mỗi việc một tệp «thẻ») và qua Orca; topic «Nhật ký bot» là chỗ **người** xem, không phải đường truyền giữa bot.
 
 ## Lịch (cài ở tab Automations của Điều phối)
 - **21:00 mỗi ngày** — một dòng cuối ngày cho mỗi kênh → topic Báo cáo.

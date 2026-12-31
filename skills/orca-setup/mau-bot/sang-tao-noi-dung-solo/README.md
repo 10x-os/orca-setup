@@ -21,6 +21,11 @@ Dành cho: một người tự làm nội dung (bài viết, kịch bản, video
 
 «Who can ask» chỉ có mình bạn (mặc định của Orca). Đừng thêm ai nếu chưa cần.
 
+## Quy ước Telegram (đo từ giao diện Orca, 31/12)
+- Orca **không có ô chọn topic** cho bot. Bot trả lời khi được **@nhắc** trong nhóm/topic, hoặc khi bạn **trả lời đúng tin của nó**. Quy ước của đội: chỉ @nhắc bot ở topic đúng việc.
+- Muốn bot thấy tin trong nhóm: tắt Group Privacy ở BotFather (`/setprivacy`) **hoặc** cho bot làm admin nhóm.
+- Telegram **không cho bot đọc tin của bot khác**. Vì vậy các bot trao việc cho nhau qua **tệp trong thư mục chung** (mỗi việc một tệp «thẻ») và qua Orca; topic «Nhật ký bot» là chỗ **người** xem, không phải đường truyền giữa bot.
+
 ## Lịch
 - **07:45 mỗi ngày** — bản tin sáng của CoS cá nhân (mẫu ở `../../cos-ca-nhan/ban-tin-sang.md`).
 - **Chủ nhật 20:00** — CoS gom ý tưởng tuần, đề xuất 3 việc cho tuần sau `[BẠN CHỐT: giờ và ngày]`.
