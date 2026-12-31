@@ -221,3 +221,17 @@ lần 2: rc=0 (12 giây), số ✔=12, số ✘=0
 token giả: quyền 600, dòng chứa token trong nhật ký: 0
 ```
 Lần cuối sửa: bỏ 2 ghi chú shellcheck (SC2126, SC2015), không đổi hành vi; bảng ở trên đo trên bản này.
+
+## Đo thật trên VPS 31/12 (CoS chạy `--kiem`)
+Máy: VPS Hostinger, **Ubuntu 26.10** (không phải bản LTS, vẫn chạy được), 4 CPU, 15 GB RAM. Máy này được **cài nền bằng tay theo bản vẽ** trong ngày 31/12; **chưa chạy đường cài đầy đủ của `cai-orca.sh`** (chưa thử 9 bước từ đầu trên máy thật). Lệnh chạy là `cai-orca.sh --kiem`. Bảng in ra nguyên văn:
+
+| Thứ | Trạng thái |
+|---|---|
+| Dịch vụ Orca (orca-serve) | ✔ đang chạy |
+| Tailscale | ✘ chưa nối |
+| Tài khoản AI | 0 |
+| Token Claude | — chưa đặt |
+| Số bot | 0 |
+| Linger (sống sau reboot) | ✔ bật |
+
+Đọc kết quả: bảng in đúng với tình trạng máy lúc đó (Orca chạy dưới systemd thật, linger bật, chưa đăng nhập Tailscale/AI, chưa có bot). Phần systemd của `--kiem` nhờ vậy đã được đo trên máy thật; các bước cài, Tailscale `up` và dịch vụ qua đường script vẫn chưa thử trên VPS thật.
